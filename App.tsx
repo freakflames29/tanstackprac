@@ -11,6 +11,8 @@ import {
   SafeAreaProvider,
   useSafeAreaInsets,
 } from 'react-native-safe-area-context';
+import NavigationContainerWrapper from './src/Navigation/NavigationContainerWrapper';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 function App() {
   const isDarkMode = useColorScheme() === 'dark';
@@ -25,13 +27,12 @@ function App() {
 
 function AppContent() {
   const safeAreaInsets = useSafeAreaInsets();
-
+  const queryClient = new QueryClient();
   return (
     <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
+      <QueryClientProvider client={queryClient}>
+        <NavigationContainerWrapper />
+      </QueryClientProvider>
     </View>
   );
 }
